@@ -1,0 +1,17 @@
+name: Exercise idea
+description: Suggest a component of a language model that should become an exercise
+labels: [exercise]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: Layer normalization forward pass
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it teaches
+    validations:
+      required: true

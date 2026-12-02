@@ -1,0 +1,62 @@
+name: checker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  selftest:
+    name: selftest on Python 3.11
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Reference solutions pass
+        run: python check.py --solutions
+      - name: Starters import
+        run: |
+          python - <<'EOF'
+          import glob
+          import importlib.util
+
+          paths = sorted(glob.glob("[0-9][0-9]_*/[0-9][0-9]_*/exercise.py"))
+          assert paths, "no starters found"
+          for path in paths:
+              spec = importlib.util.spec_from_file_location("exercise", path)
+              module = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(module)
+              print("imported", path)
+          EOF
+      - name: Starters run without crashing the checker
+        run: |
+          python - <<'EOF'
+          import glob
+          import json
+          import os
+          import subprocess
+          import sys
+
+          folders = sorted(os.path.dirname(path) for path in glob.glob("[0-9][0-9]_*/[0-9][0-9]_*/cases.json"))
+          assert folders, "no exercises found"
+          for folder in folders:
+              command = [sys.executable, "-m", "checker.run_one", folder, os.path.join(folder, "exercise.py")]
+              done = subprocess.run(command, capture_output=True, text=True, timeout=120)
+              assert "@@RESULT@@" in done.stdout, folder + "\n" + done.stderr
+              result = json.loads(done.stdout.split("@@RESULT@@")[-1])
+              assert result["status"] == "ok", folder + "\n" + result.get("message", "")
+              assert not any(case["passed"] for case in result["cases"]), folder + " passes before it is solved"
+              print("checked", folder)
+          EOF
+      - name: The overview reports unsolved starters with a failing exit status
+        run: |
+          if python check.py; then
+            echo "check.py exited with 0 while the starters are unsolved"
+            exit 1
+          fi

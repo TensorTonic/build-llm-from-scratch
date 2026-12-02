@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="652" viewBox="0 0 1280 652">
+<rect width="1280" height="652" rx="14" fill="#0a0a0a"/>
+<circle cx="30" cy="26" r="6.5" fill="#404040"/><circle cx="52" cy="26" r="6.5" fill="#404040"/><circle cx="74" cy="26" r="6.5" fill="#404040"/>
+<text x="640" y="31" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#737373" text-anchor="middle">build-llm-from-scratch</text>
+<line x1="0" y1="50" x2="1280" y2="50" stroke="#262626"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" xml:space="preserve">
+<text x="30" y="84" fill="#e5e5e5">$ python3 check.py 09</text>
+<text x="30" y="110" fill="#ffffff">02_attention/09_softmax  Numerically stable softmax</text>
+<text x="30" y="136"><tspan fill="#00ff88" font-weight="700" dx="22">PASS</tspan><tspan fill="#e5e5e5">  a single logit</tspan><tspan fill="#737373">   [a NumPy array of shape (1,) and dtype float64]</tspan></text>
+<text x="30" y="162"><tspan fill="#00ff88" font-weight="700" dx="22">PASS</tspan><tspan fill="#e5e5e5">  integer logits with a tie</tspan><tspan fill="#737373">   [a NumPy array of shape (4,) and dtype float64]</tspan></text>
+<text x="30" y="188"><tspan fill="#ff6b6b" font-weight="700" dx="22">FAIL</tspan><tspan fill="#e5e5e5">  logits near 1000 overflow a plain exponential</tspan></text>
+<text x="118" y="214" fill="#a3a3a3">result[0]: expected 0.0473388, got nan (3 of 3 values differ)</text>
+<text x="30" y="240"><tspan fill="#ff6b6b" font-weight="700" dx="22">FAIL</tspan><tspan fill="#e5e5e5">  logits near -1000 underflow to zero over zero</tspan></text>
+<text x="118" y="266" fill="#a3a3a3">result[0]: expected 0.689672, got nan (3 of 3 values differ)</text>
+<text x="30" y="292"><tspan fill="#ff6b6b" font-weight="700" dx="22">FAIL</tspan><tspan fill="#e5e5e5">  rows on very different scales in a 2 by 3 input</tspan></text>
+<text x="118" y="318" fill="#a3a3a3">result[1][0]: expected 0.244728, got nan (3 of 6 values differ)</text>
+<text x="30" y="344"><tspan fill="#00ff88" font-weight="700" dx="22">PASS</tspan><tspan fill="#e5e5e5">  one row keeps its two-dimensional shape</tspan><tspan fill="#737373">   [a NumPy array of shape (1, 5) and dtype float64]</tspan></text>
+<text x="30" y="370"><tspan fill="#00ff88" font-weight="700" dx="22">PASS</tspan><tspan fill="#e5e5e5">  one column gives a probability of one per row</tspan><tspan fill="#737373">   [a NumPy array of shape (3, 1) and dtype float64]</tspan></text>
+<text x="30" y="396"><tspan fill="#e5e5e5" dx="22">4 of 7 cases passed</tspan></text>
+<text x="30" y="448" fill="#e5e5e5">$ python3 check.py attention</text>
+<text x="30" y="474" fill="#ffffff">Stage 2: attention</text>
+<text x="30" y="500"><tspan fill="#00ff88" font-weight="700" dx="22">PASS</tspan><tspan fill="#e5e5e5">  08_attention_scores                    Batched attention scores</tspan></text>
+<text x="30" y="526"><tspan fill="#ff6b6b" font-weight="700" dx="22">FAIL</tspan><tspan fill="#e5e5e5">  09_softmax                             Numerically stable softmax</tspan></text>
+<text x="30" y="552"><tspan fill="#f5c542" font-weight="700" dx="22">TODO</tspan><tspan fill="#e5e5e5">  10_causal_mask                         Causal masking</tspan></text>
+<text x="30" y="578"><tspan fill="#f5c542" font-weight="700" dx="22">TODO</tspan><tspan fill="#e5e5e5">  11_grouped_query_attention             Causal grouped-query attention</tspan></text>
+<text x="30" y="630" fill="#e5e5e5">1 of 4 exercises solved</text>
+</g></svg>

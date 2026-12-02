@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use these exercises in teaching or writing, please cite them."
+title: "Build an LLM from Scratch"
+abstract: "45 hands-on exercises in plain Python, NumPy and PyTorch for building a small GPT-style language model, covering tokenization, attention, the transformer block, autograd, training and generation, with a checker that runs on a laptop CPU."
+type: software
+authors:
+  - name: "TensorTonic"
+    website: "https://www.tensortonic.com"
+repository-code: "https://github.com/TensorTonic/build-llm-from-scratch"
+url: "https://www.tensortonic.com/guides/build-an-llm-from-scratch"
+license: MIT
+version: 2.0.0
+date-released: "2026-12-03"
+keywords:
+  - llm
+  - transformer
+  - tokenization
+  - attention
+  - autograd
+  - exercises
